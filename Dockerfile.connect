@@ -1,0 +1,16 @@
+# Base Debezium Connect image already includes source connectors
+# (SQL Server, MySQL, Postgres, etc). This adds the Debezium JDBC
+# sink connector so we can write into PostgreSQL.
+FROM quay.io/debezium/connect:2.7
+
+ENV JDBC_SINK_VERSION=2.7.3.Final
+
+USER root
+RUN mkdir -p /kafka/connect/debezium-connector-jdbc && \
+    cd /kafka/connect/debezium-connector-jdbc && \
+    curl -sSL -o jdbc-sink.tar.gz \
+      "https://repo1.maven.org/maven2/io/debezium/debezium-connector-jdbc/${JDBC_SINK_VERSION}/debezium-connector-jdbc-${JDBC_SINK_VERSION}-plugin.tar.gz" && \
+    tar -xzf jdbc-sink.tar.gz --strip-components=1 && \
+    rm jdbc-sink.tar.gz
+
+USER kafka
