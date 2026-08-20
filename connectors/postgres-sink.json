@@ -1,0 +1,19 @@
+{
+  "name": "postgres-sink",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+    "topics": "server1.testdb.dbo.customers,server1.testdb.dbo.orders",
+    "connection.url": "jdbc:postgresql://postgres:5432/targetdb",
+    "connection.username": "postgres",
+    "connection.password": "postgres",
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+    "primary.key.mode": "record_key",
+    "schema.evolution": "basic",
+    "table.name.format": "${topic}",
+    "transforms": "route",
+    "transforms.route.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.route.regex": "server1\\.testdb\\.dbo\\.(.*)",
+    "transforms.route.replacement": "$1"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "sqlserver-source",
+  "config": {
+    "connector.class": "io.debezium.connector.sqlserver.SqlServerConnector",
+    "database.hostname": "sqlserver",
+    "database.port": "1433",
+    "database.user": "sa",
+    "database.password": "Passw0rd!",
+    "database.names": "testdb",
+    "database.encrypt": "false",
+    "topic.prefix": "server1",
+    "table.include.list": "dbo.customers,dbo.orders",
+    "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
+    "schema.history.internal.kafka.topic": "schema-changes.testdb",
+    "include.schema.changes": "true"
+  }
+}
